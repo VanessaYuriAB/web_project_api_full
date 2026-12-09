@@ -10,7 +10,7 @@
     "start": "node app.js",
     "dev": "nodemon app.js",
     "dev:open": "node -e \"require('open')(`http://localhost:${process.env.PORT}`)\" && npm run dev",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "lint": "npx eslint .",
     "lint:fix": "eslint . --ext js,jsx --fix",
     "format": "prettier --write .",
