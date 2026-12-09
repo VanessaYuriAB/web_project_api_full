@@ -231,10 +231,13 @@ if (NODE_ENV === 'production' && !process.env.MONGODB_URI) {
 }
 
 mongoose
-  .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/aroundbfull')
+  .connect(
+    `${process.env.MONGODB_URI}/${process.env.DB_NAME}` ||
+      'mongodb://localhost:27017/aroundbfull',
+  )
   .then(() => {
     console.log(
-      `Connected to MongoDB, ${process.env.DB_NAME ? `${process.env.DB_NAME}` : 'o nome do banco de dados é aroundbfull, no local'}`,
+      `Connected to MongoDB, database name: ${mongoose.connection.db.databaseName}`,
     );
   })
   .catch((err) => {
